@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELORA | Boutique</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#fff5f7a8;
+    color:#5c3742;
+}
+
+header{
+    background:#ffffff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 6%;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 3px 15px #e8a7b812;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.logo{
+    font-family:'Playfair Display',serif;
+    font-size:32px;
+    color:#d88ca2;
+    letter-spacing:4px;
+}
+
+nav{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+nav button{
+    border:0;
+    background:none;
+    font:inherit;
+    color:#815865;
+    cursor:pointer;
+    font-size:13px;
+}
+
+nav button:hover {
+    
+    color:#cd1b36;
+}
+
+nav button.active{
+    color:#d151a082;
+    border-bottom:2px solid #140205;
+}
+
+.header-right{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.header-right button{
+    background:#d88ca2;
+    color:white;
+    border:0;
+    padding:9px 15px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.page{
+    display:none;
+    min-height:75vh;
+}
+
+#home{
+    display:block;
+}
+
+.hero{
+    min-height:520px;
+    background:linear-gradient(90deg,#5c3742bb,#5c374220),
+    url('https://static.vecteezy.com/system/resources/previews/055/434/681/non_2x/elegant-ethnic-dresses-displayed-in-a-boutique-showcasing-intricate-embroidery-and-luxurious-fabrics-in-a-vibrant-shopping-environment-photo.jpeg')
+    center/cover;
+    display:flex;
+    align-items:center;
+    padding:8%;
+    color:white;
+}
+
+.hero-content{
+    max-width:560px;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:58px;
+    line-height:1.2;
+    margin-bottom:18px;
+}
+
+.hero p{
+    font-size:16px;
+    margin-bottom:25px;
+}
+
+.primary{
+    background:#bb878f;
+    color:white;
+    border:0;
+    padding:13px 27px;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:500;
+}
+
+.primary:hover{
+    background:#a85c6b;
+}
+
+.section{
+    padding:55px 6%;
+}
+
+.section-title{
+    text-align:center;
+    font-family:'Playfair Display',serif;
+    font-size:36px;
+    color:#b76e79;
+    margin-bottom:12px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#a17b85;
+    margin-bottom:35px;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:22px;
+}
+
+.category-card{
+    height:270px;
+    border-radius:12px;
+    overflow:hidden;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 5px 18px #d88ca215;
+}
+
+.category-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.category-card:hover img{
+    transform:scale(1.08);
+}
+
+.category-card h3{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    padding:18px;
+    background:linear-gradient(transparent,#5c3742cc);
+    color:white;
+    font-family:'Playfair Display',serif;
+    font-size:22px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.product{
+    background:rgb(237, 185, 185);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 18px #c271a012;
+    transition:.3s;
+}
+
+.product:hover{
+    transform:translateY(-5px);
+}
+
+.product img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    background:#cd8a96;
+}
+
+.product-info{
+    padding:17px;
+}
+
+.product-info h3{
+    font-family:'Playfair Display',serif;
+    font-size:20px;
+    margin-bottom:7px;
+}
+
+.price{
+    color:#b76e79;
+    font-weight:600;
+    margin:8px 0;
+}
+
+.product-actions{
+    display:flex;
+    gap:8px;
+}
+
+.product-actions button{
+    border:0;
+    padding:10px;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:12px;
+}
+
+.add{
+    background:#a97079;
+    color:rgb(232, 220, 220);
+    flex:1;
+}
+
+.wish{
+    background:#e8dade;
+    color:#cc2d45;
+}
+
+.filters{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:25px 0 35px;
+}
+
+.filters button{
+    border:1px solid #d88ca2;
+    color:#b76e79;
+    background:white;
+    padding:9px 17px;
+    border-radius:22px;
+    cursor:pointer;
+}
+
+.filters button.active,
+.filters button:hover{
+    background:#d88ca2;
+    color:white;
+}
+
+.banner{
+    background:#fce8ed;
+    text-align:center;
+    padding:45px 15px;
+    margin:30px 0;
+}
+
+.banner h2{
+    font-family:'Playfair Display',serif;
+    font-size:34px;
+    color:#b76e79;
+}
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    height:380px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.about h2{
+    font-family:'Playfair Display',serif;
+    font-size:35px;
+    color:#b76e79;
+    margin-bottom:15px;
+}
+
+.about p{
+    line-height:1.9;
+    color:#8c6973;
+    margin-bottom:15px;
+}
+
+.contact-box{
+    max-width:650px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px #d88ca210;
+}
+
+.contact-box input,
+.contact-box textarea{
+    width:100%;
+    padding:13px;
+    margin:10px 0;
+    border:1px solid #f0cbd5;
+    border-radius:8px;
+    font:inherit;
+}
+
+.contact-box textarea{
+    height:120px;
+}
+
+footer{
+    background:#5c3742;
+    color:#fff;
+    padding:35px 6%;
+    text-align:center;
+}
+
+footer p{
+    margin:8px;
+}
+
+footer .footer-logo{
+    font-family:'Playfair Display',serif;
+    font-size:30px;
+    letter-spacing:4px;
+    color:#f3bdce;
+}
+
+.cart-list{
+    max-width:700px;
+    margin:auto;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    background:white;
+    margin:10px 0;
+    border-radius:10px;
+    gap:12px;
+}
+
+.empty{
+    text-align:center;
+    padding:40px;
+    color:#a17b85;
+}
+
+@media(max-width:800px){
+    header{
+        justify-content:center;
+    }
+
+    nav{
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .hero{
+        min-height:430px;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ELORA</div>
+
+    <nav>
+        <button class="active" onclick="showPage('home',this)">Home</button>
+        <button onclick="showPage('collections',this)">Collections</button>
+        <button onclick="showPage('newarrivals',this)">New Arrivals</button>
+        <button onclick="showPage('about',this)">About Us</button>
+        <button onclick="showPage('contact',this)">Contact</button>
+    </nav>
+
+    <div class="header-right">
+        <button onclick="showPage('cart')">
+            Cart (<span id="cartCount">0</span>)
+        </button>
+
+        <button onclick="showWishlist()">
+            ♡ <span id="wishCount">0</span>
+        </button>
+    </div>
+</header>
+
+<!-- HOME PAGE -->
+
+<section class="page" id="home">
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Elegance Begins With ELORA</h1>
+            <p>
+                Discover timeless ethnic fashion, beautiful designs
+                and collections made just for you.
+            </p>
+
+            <button class="primary" onclick="showPage('collections')">
+                Explore Collections
+            </button>
+        </div>
+    </div>
+
+    <div class="section">
+
+        <h2 class="section-title">Our Collections</h2>
+        <p class="subtitle">
+            Find your perfect style at ELORA Boutique
+        </p>
+
+        <div class="category-grid">
+
+            <div class="category-card" onclick="openCategory('Saree')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc4EGqqna0QC7-oirby0nSxKcVPTFrZ5Hd9yHlUgFXTQ&s">
+                <h3>Saree Collection</h3>
+            </div>
+
+            <div class="category-card" onclick="openCategory('Bridal Lehenga')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTYhcAdzCDz2CmwJB2kTMEmebvaVhx9-YxFhTtsRkCAg&s=10">
+                <h3>Bridal Lehenga</h3>
+            </div>
+
+            <div class="category-card" onclick="openCategory('Half Saree')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxq1H0_-75PKRN4i8rdcnQEYXaU16iFVXr3Yf1XMgpRg&s=10">
+                <h3>Half Saree</h3>
+            </div>
+
+            <div class="category-card" onclick="openCategory('Designer Blouse')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREnLx2XNw3H1TXFSgxq525npsQyWafBDqZlmcYUwUskg&s=10">
+                <h3>Designer Blouse</h3>
+            </div>
+
+            <div class="category-card" onclick="openCategory('Kurti Set')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWWHxG3a5L1z1WfZmWmtzP09IxNMido75gsFVKI0_j-g&s=10">
+                <h3>Kurti Sets</h3>
+            </div>
+
+            <div class="category-card" onclick="openCategory('Dresses')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwiaIwWlb85lU5g7mubdhn5cnELhHmiVznGUfkwP7qCw&s=10">
+                <h3>Dress Collection</h3>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="banner">
+        <h2>Style That Tells Your Story</h2>
+        <p>Celebrate every moment with ELORA's exclusive collections.</p>
+        <br>
+
+        <button class="primary" onclick="showPage('collections')">
+            Shop Now
+        </button>
+    </div>
+
+</section>
+
+<!-- COLLECTIONS PAGE -->
+
+<section class="page" id="collections">
+
+    <div class="section">
+
+        <h2 class="section-title">Our Collections</h2>
+        <p class="subtitle">
+            Explore our beautiful ethnic and modern styles
+        </p>
+
+        <div class="filters" id="filters">
+
+            <button class="active" onclick="filterProducts('All',this)">All</button>
+            <button onclick="filterProducts('Saree',this)">Saree</button>
+            <button onclick="filterProducts('Bridal Lehenga',this)">Bridal Lehenga</button>
+            <button onclick="filterProducts('Half Saree',this)">Half Saree</button>
+            <button onclick="filterProducts('Designer Blouse',this)">Blouse</button>
+            <button onclick="filterProducts('Kurti Set',this)">Kurti Set</button>
+            <button onclick="filterProducts('Dresses',this)">Dresses</button>
+
+        </div>
+
+        <div class="products" id="productList"></div>
+
+    </div>
+
+</section>
+
+<!-- NEW ARRIVALS PAGE -->
+
+<section class="page" id="newarrivals">
+
+    <div class="section">
+
+        <h2 class="section-title">New Arrivals</h2>
+
+        <p class="subtitle">
+            Fresh styles, latest trends and exclusive designs
+        </p>
+
+        <div class="products" id="newList"></div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT PAGE -->
+
+<section class="page" id="about">
+
+    <div class="section">
+
+        <div class="about">
+
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgcM7ZaQFrjlniSLBXthPzKA2IHJ9UwbKgodoiU-pMVb-U_MMnrEovqnQf&s=10"
+                 alt="Boutique fashion">
+
+            <div>
+
+                <h2>Welcome to ELORA</h2>
+
+                <p>
+                    ELORA is a boutique created for women who love
+                    elegance, tradition and modern fashion.
+                </p>
+
+                <p>
+                    From beautiful sarees and bridal lehengas to
+                    designer blouses, half sarees and trendy kurti sets,
+                    we bring together styles for every special occasion.
+                </p>
+
+                <p>
+                    Our goal is to make every woman feel confident,
+                    beautiful and special.
+                </p>
+
+                <button class="primary" onclick="showPage('collections')">
+                    Explore Our Designs
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT PAGE -->
+
+<section class="page" id="contact">
+
+    <div class="section">
+
+        <h2 class="section-title">Contact Us</h2>
+
+        <p class="subtitle">
+            We would love to hear from you
+        </p>
+
+        <div class="contact-box">
+
+            <form onsubmit="sendMessage(event)">
+
+                <input type="text" id="customerName"
+                       placeholder="Your Name" required>
+
+                <input type="email" id="customerEmail"
+                       placeholder="Your Email" required>
+
+                <input type="tel" id="customerPhone"
+                       placeholder="Your Phone Number">
+
+                <textarea id="customerMessage"
+                          placeholder="Your Message" required></textarea>
+
+                <button class="primary" type="submit">
+                    Send Message
+                </button>
+
+            </form>
+
+            <p style="margin-top:20px">
+                Email: eloraboutique@example.com
+            </p>
+
+            <p>Instagram: @elora_boutique</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CART PAGE -->
+
+<section class="page" id="cart">
+
+    <div class="section">
+
+        <h2 class="section-title">Your Shopping Cart</h2>
+
+        <div class="cart-list" id="cartList"></div>
+
+        <h3 id="cartTotal" style="text-align:center;margin:20px"></h3>
+
+    </div>
+
+</section>
+
+<!-- WISHLIST PAGE -->
+
+<section class="page" id="wishlist">
+
+    <div class="section">
+
+        <h2 class="section-title">My Wishlist ♡</h2>
+
+        <div class="products" id="wishList"></div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">ELORA</div>
+
+    <p>Elegance • Tradition • Fashion</p>
+
+    <p>Thank you for choosing ELORA Boutique</p>
+    
+    <p>Designed with love by Maha,viji,sakthi</p>
+
+    <p>© 2026 ELORA Boutique. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+const products = [
+
+    {
+        id:1,
+        name:"Kanchipuram Silk Saree",
+        category:"Saree",
+        price:2499,
+        img:"https://southloom.com/cdn/shop/files/B1_1f55350b-80be-468e-9e85-3066ae5e9a5b.png?v=1777195087"
+    },
+
+    {
+        id:2,
+        name:"Designer Wedding Saree",
+        category:"Saree",
+        price:3299,
+        img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN3htmPhxTICy0wiq9C4Kht19ma2qEJDK9Jy1Gxakjhw&s=10"
+    },
+
+    {
+        id:3,
+        name:"Party Wear Saree",
+        category:"Saree",
+        price:1899,
+        img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWhl9wbqHKjTESa-YBm1sfct94ATm92OovzIcW1Rkgug&s=10"
+    },
+
+    {
+        id:4,
+        name:"Traditional Bridal Lehenga",
+        category:"Bridal Lehenga",
+        price:5999,
+        img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBlZIuF-Wsgr1oIdrYc6atJGcVhBhjAWaKk4z9iYT95HGsuyuRTJQvBrw&s=10"
+    },
+
+    {
+        id:5,
+        name:"Royal Pink Lehenga",
+        category:"Bridal Lehenga",
+        price:4999,
+        img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO3pyfMi_ch1E3q_j-ChdRFwdJGBB0hZMKwLCC2A4b6A&s=10"
+    },
+
+    {
+        id:6,
+        name:"Traditional Half Saree",
+        category:"Half Saree",
+        price:2999,
+        img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRblqChOidxe4M7wPxOnpfqTtHW-orgKSIRXqFz8Iim_w&s=10"
+    },
+
+    {
+        id:7,
+        name:"Bridal Half Saree",
+        category:"Half Saree",
+        price:3999,
+        img:"https://i.pinimg.com/736x/d2/42/a1/d242a1caaf1cdf41b48b80d6be966aed.jpg"
+    },
+
+    {
+        id:8,
+        name:"Embroidered Designer Blouse",
+        category:"Designer Blouse",
+        price:999,
+        img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbYax7HVlQZ44xuisO1N_R5M2pRDFzseKTMGZtvrgXKg&s=10"
+    },
+
+    {
+        id:9,
+        name:"Party Wear Blouse",
+        category:"Designer Blouse",
+        price:799,
+        img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBU5Op5yevP8sPiiZ4KzG8fS7x7C7nevt0f-CyJjbbdQ&s=10"
+    },
+
+    {
+        id:10,
+        name:"Elegant Anarkali Kurti Set",
+        category:"Kurti Set",
+        price:1599,
+        img:"https://ibisfab.com/cdn/shop/files/cream_90c055b1-bb93-4b06-9f6d-ce0e4d40ab01.png?v=1788262261"
+    },
+
+    {
+        id:11,
+        name:"Printed Kurti Set",
+        category:"Kurti Set",
+        price:1199,
+        img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnWxEvx1DncfZxrVezfLBTmupJ_yJI_EXKJ3n5KwaHpw&s=10"
+    },
+
+    {
+        id:12,
+        name:"Floral Long Dress",
+        category:"Dresses",
+        price:1399,
+        img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqDQh3zCyWTDYtaGldYRN9Py7zp8KHXT2nr6eNcR6CEA&s=10"
+    },
+
+    {
+        id:13,
+        name:"Party Wear Dress",
+        category:"Dresses",
+        price:1799,
+        img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQA_kL2RBmXr1g_2IY4Chd1UKi3KZfY5C-mTV6IO9c7rQ&s=10"
+    }
+
+];
+
+let cart = JSON.parse(localStorage.getItem("eloraCart")) || [];
+
+let wishlist = JSON.parse(localStorage.getItem("eloraWishlist")) || [];
+
+function showPage(page,button){
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.style.display="none";
+    });
+
+    const selected=document.getElementById(page);
+
+    if(selected){
+        selected.style.display="block";
+    }
+
+    document.querySelectorAll("nav button").forEach(b=>{
+        b.classList.remove("active");
+    });
+
+    if(button){
+        button.classList.add("active");
+    }
+
+    if(page==="cart"){
+        renderCart();
+    }
+
+    if(page==="wishlist"){
+        renderWishlist();
+    }
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+function openCategory(category){
+
+    showPage("collections");
+
+    const buttons=document.querySelectorAll("#filters button");
+
+    buttons.forEach(b=>{
+        b.classList.remove("active");
+    });
+
+    const selected=[...buttons].find(b=>{
+        return b.textContent.trim()===category;
+    });
+
+    if(selected){
+        selected.classList.add("active");
+    }
+
+    filterProducts(category);
+
+}
+
+function productCard(p){
+
+    return `
+
+    <div class="product">
+
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+
+        <div class="product-info">
+
+            <h3>${p.name}</h3>
+
+            <p>${p.category}</p>
+
+            <p class="price">
+                ₹${p.price.toLocaleString("en-IN")}
+            </p>
+
+            <div class="product-actions">
+
+                <button class="add" onclick="addToCart(${p.id})">
+                    Add to Cart
+                </button>
+
+                <button class="wish" onclick="addToWishlist(${p.id})">
+                    ♡
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+function filterProducts(category,button){
+
+    if(button){
+
+        document.querySelectorAll("#filters button").forEach(b=>{
+            b.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+    }
+
+    const filtered=category==="All"
+        ?products
+        :products.filter(p=>p.category===category);
+
+    document.getElementById("productList").innerHTML=filtered.length
+        ?filtered.map(productCard).join("")
+        :'<p class="empty">No products available.</p>';
+
+}
+
+function renderNewArrivals(){
+
+    document.getElementById("newList").innerHTML=
+        products.slice(-6).map(productCard).join("");
+
+}
+
+function addToCart(id){
+
+    const item=products.find(p=>p.id===id);
+
+    const existing=cart.find(p=>p.id===id);
+
+    if(existing){
+        existing.qty++;
+    }
+    else{
+        cart.push({...item,qty:1});
+    }
+
+    saveData();
+
+    alert(item.name+" added to cart!");
+
+}
+
+function removeFromCart(id){
+
+    cart=cart.filter(p=>p.id!==id);
+
+    saveData();
+
+    renderCart();
+
+}
+
+function renderCart(){
+
+    const box=document.getElementById("cartList");
+
+    if(cart.length===0){
+
+        box.innerHTML=
+            '<p class="empty">Your cart is empty. Start shopping!</p>';
+
+        document.getElementById("cartTotal").textContent="";
+
+        return;
+
+    }
+
+    box.innerHTML=cart.map(p=>`
+
+        <div class="cart-item">
+
+            <div>
+                <b>${p.name}</b><br>
+                ₹${p.price} × ${p.qty}
+            </div>
+
+            <button class="wish" onclick="removeFromCart(${p.id})">
+                Remove
+            </button>
+
+        </div>
+
+    `).join("");
+
+    const total=cart.reduce((sum,p)=>{
+        return sum+p.price*p.qty;
+    },0);
+
+    document.getElementById("cartTotal").textContent=
+        "Total: ₹"+total.toLocaleString("en-IN");
+
+}
+
+function addToWishlist(id){
+
+    if(!wishlist.includes(id)){
+        wishlist.push(id);
+    }
+
+    saveData();
+
+    alert("Added to Wishlist!");
+
+}
+
+function renderWishlist(){
+
+    const items=products.filter(p=>wishlist.includes(p.id));
+
+    document.getElementById("wishList").innerHTML=items.length
+        ?items.map(productCard).join("")
+        :'<p class="empty">Your wishlist is empty.</p>';
+
+}
+
+function showWishlist(){
+
+    showPage("wishlist");
+
+}
+
+function saveData(){
+
+    localStorage.setItem("eloraCart",JSON.stringify(cart));
+
+    localStorage.setItem("eloraWishlist",JSON.stringify(wishlist));
+
+    document.getElementById("cartCount").textContent=
+        cart.reduce((sum,p)=>sum+p.qty,0);
+
+    document.getElementById("wishCount").textContent=
+        wishlist.length;
+
+}
+
+function sendMessage(event){
+
+    event.preventDefault();
+
+    const name=document.getElementById("customerName").value;
+
+    alert("Thank you, "+name+"! Your message has been received.");
+
+    event.target.reset();
+
+}
+
+filterProducts("All");
+
+renderNewArrivals();
+
+saveData();
+
+</script>
+
+</body>
+</html>
